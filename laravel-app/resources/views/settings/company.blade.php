@@ -1,11 +1,15 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="section-header">
-        <span class="hero-kicker">Settings</span>
-        <h3 class="page-title">Company</h3>
-        <p class="section-copy">Configure global company information used across the application.</p>
-    </div>
+    <section class="hero-band">
+        <div class="grid-x grid-margin-x align-middle">
+            <div class="cell small-12">
+                <span class="hero-kicker">Settings</span>
+                <h2 class="page-title">Company</h2>
+                <p class="lead">Configure global company information used across the application.</p>
+            </div>
+        </div>
+    </section>
 
     @if (session('status'))
         <div class="callout success soft-callout">

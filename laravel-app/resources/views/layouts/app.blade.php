@@ -4,8 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title ?? 'Genesys Docsys' }}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('img/docsys.svg') }}">
     <link rel="stylesheet" href="{{ asset('css/foundation.min.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="{{ asset('css/template.css') }}">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @if (request()->routeIs('dashboard'))
+        <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+    @endif
+    @if (request()->routeIs('profile.*'))
+        <link rel="stylesheet" href="{{ asset('css/profile.css') }}">
+    @endif
+    @if (request()->routeIs('users.*'))
+        <link rel="stylesheet" href="{{ asset('css/users.css') }}">
+    @endif
+    @if (request()->routeIs('settings.*'))
+        <link rel="stylesheet" href="{{ asset('css/settings.css') }}">
+    @endif
+    @if (request()->routeIs('patients.*'))
+        <link rel="stylesheet" href="{{ asset('css/patients.css') }}">
+    @endif
+    @if (request()->routeIs('schedule.*'))
+        <link rel="stylesheet" href="{{ asset('css/schedule.css') }}">
+    @endif
 </head>
 <body class="app-shell">
     @auth
@@ -29,12 +50,25 @@
                         <li class="{{ request()->routeIs('dashboard') ? 'is-active' : '' }}">
                             <a href="{{ route('dashboard') }}">Dashboard</a>
                         </li>
-                        @if (auth()->user()->isSuperUser())
+                        <li class="sidebar-section-label">Main System</li>
+                        <li class="sidebar-submenu-item {{ request()->routeIs('schedule.*') ? 'is-active' : '' }}">
+                            <a href="{{ route('schedule.index') }}">Schedule</a>
+                        </li>
+                        <li class="sidebar-submenu-item {{ request()->routeIs('patients.*') ? 'is-active' : '' }}">
+                            <a href="{{ route('patients.index') }}">Patients</a>
+                        </li>
+                        @if (auth()->user()->canAccessUserManagement())
                             <li class="sidebar-section-label">Settings</li>
+                        @endif
+
+                        @if (auth()->user()->canAccessCompanySettings())
                             <li class="sidebar-submenu-item {{ request()->routeIs('settings.company.*') ? 'is-active' : '' }}">
                                 <a href="{{ route('settings.company.edit') }}">Company</a>
                             </li>
-                            <li class="sidebar-submenu-item {{ request()->routeIs('users.index', 'users.create') ? 'is-active' : '' }}">
+                        @endif
+
+                        @if (auth()->user()->canAccessUserManagement())
+                            <li class="sidebar-submenu-item {{ request()->routeIs('users.*') ? 'is-active' : '' }}">
                                 <a href="{{ route('users.index') }}">Users</a>
                             </li>
                         @endif
@@ -117,5 +151,23 @@
     <script src="{{ asset('js/what-input.min.js') }}"></script>
     <script src="{{ asset('js/foundation.min.js') }}"></script>
     <script src="{{ asset('js/app.js') }}"></script>
+    @if (request()->routeIs('dashboard'))
+        <script src="{{ asset('js/dashboard.js') }}"></script>
+    @endif
+    @if (request()->routeIs('profile.*'))
+        <script src="{{ asset('js/profile.js') }}"></script>
+    @endif
+    @if (request()->routeIs('users.*'))
+        <script src="{{ asset('js/users.js') }}"></script>
+    @endif
+    @if (request()->routeIs('settings.*'))
+        <script src="{{ asset('js/settings.js') }}"></script>
+    @endif
+    @if (request()->routeIs('patients.*'))
+        <script src="{{ asset('js/patients.js') }}"></script>
+    @endif
+    @if (request()->routeIs('schedule.*'))
+        <script src="{{ asset('js/schedule.js') }}"></script>
+    @endif
 </body>
 </html>

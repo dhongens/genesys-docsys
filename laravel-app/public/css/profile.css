@@ -1,0 +1,32 @@
+/* Profile view styles */
+
+.is-hidden {
+	display: none !important;
+}
+
+.profile-password-actions {
+	margin-top: 20px;
+}
+
+.profile-picture-row {
+	align-items: center;
+	display: flex;
+	gap: 1rem;
+	margin-bottom: 0.75rem;
+}
+
+.profile-picture-controls {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.profile-picture-controls .button {
+	margin-bottom: 0.35rem;
+}
+
+@media (max-width: 640px) {
+	.profile-picture-row {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+}

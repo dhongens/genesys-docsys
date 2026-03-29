@@ -12,33 +12,6 @@
     </section>
 
     <div class="grid-x grid-margin-x">
-        <div class="cell small-12 medium-6 large-3">
-            <div class="callout stat-card">
-                <span class="stat-label">Total Users</span>
-                <strong class="stat-value">{{ $totalUsers }}</strong>
-            </div>
-        </div>
-        <div class="cell small-12 medium-6 large-3">
-            <div class="callout stat-card">
-                <span class="stat-label">Super Users</span>
-                <strong class="stat-value">{{ $superUserCount }}</strong>
-            </div>
-        </div>
-        <div class="cell small-12 medium-6 large-3">
-            <div class="callout stat-card">
-                <span class="stat-label">Administrators</span>
-                <strong class="stat-value">{{ $administratorCount }}</strong>
-            </div>
-        </div>
-        <div class="cell small-12 medium-6 large-3">
-            <div class="callout stat-card">
-                <span class="stat-label">Managers</span>
-                <strong class="stat-value">{{ $managerCount }}</strong>
-            </div>
-        </div>
-    </div>
-
-    <div class="grid-x grid-margin-x">
         <div class="cell small-12 large-8">
             <div class="callout dashboard-panel">
                 <h4>Recent Users</h4>

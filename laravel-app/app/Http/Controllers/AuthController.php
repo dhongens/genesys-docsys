@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class AuthController extends Controller
@@ -23,10 +24,16 @@ class AuthController extends Controller
 
         $loginField = filter_var($credentials['login'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
 
-        if (! Auth::attempt([
+        $attemptData = [
             $loginField => $credentials['login'],
             'password' => $credentials['password'],
-        ], $request->boolean('remember'))) {
+        ];
+
+        if (Schema::hasColumn('users', 'is_active')) {
+            $attemptData['is_active'] = true;
+        }
+
+        if (! Auth::attempt($attemptData, $request->boolean('remember'))) {
             return back()->withErrors([
                 'login' => 'Invalid credentials.',
             ])->onlyInput('login');

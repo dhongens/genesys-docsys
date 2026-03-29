@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
@@ -50,11 +51,22 @@ class ProfileController extends Controller
     {
         $validated = $request->validate([
             'current_password' => ['required', 'current_password'],
-            'password' => ['required', 'confirmed', Password::min(8)],
+            'password_mode' => ['required', 'in:manual,generate'],
+            'generated_password' => ['nullable', 'string', Password::min(8)],
         ]);
 
+        if ($validated['password_mode'] === 'manual') {
+            $passwordData = $request->validate([
+                'password' => ['required', 'confirmed', Password::min(8)],
+            ]);
+
+            $plainPassword = $passwordData['password'];
+        } else {
+            $plainPassword = $validated['generated_password'] ?: Str::password(16);
+        }
+
         $request->user()->update([
-            'password' => Hash::make($validated['password']),
+            'password' => Hash::make($plainPassword),
         ]);
 
         return redirect()->route('profile.password.edit')->with('status', 'Password changed successfully.');

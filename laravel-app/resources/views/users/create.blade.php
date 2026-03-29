@@ -1,11 +1,21 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="section-header">
-        <span class="hero-kicker">Provisioning</span>
-        <h3 class="page-title">Create User</h3>
-        <p class="section-copy">Set the role, credentials, and email identity for a new team member.</p>
-    </div>
+    <section class="hero-band">
+        <div class="grid-x grid-margin-x align-middle">
+            <div class="cell small-12 medium-8">
+                <span class="hero-kicker">Provisioning</span>
+                <h2 class="page-title">Create User</h2>
+                <p class="lead">Set the role, credentials, and email identity for a new team member.</p>
+            </div>
+            <div class="cell small-12 medium-4 text-right">
+                <a href="{{ route('users.index') }}" class="button back-list-btn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Back to User List</span>
+                </a>
+            </div>
+        </div>
+    </section>
 
     @if ($errors->any())
         <div class="callout alert">
@@ -91,7 +101,6 @@
 
         <div class="button-group">
             <button type="submit" class="button">Create User</button>
-            <a href="{{ route('users.index') }}" class="button secondary">Back</a>
         </div>
     </form>
 @endsection
